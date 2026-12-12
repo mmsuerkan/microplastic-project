@@ -54,5 +54,3 @@ success/27.01.24/ANG/SECOND/C/C-37,duplicate_copy,byte-identical to another expe
 success/27.01.24/ANG/SECOND/C/C-39,duplicate_copy,byte-identical to another experiment; video test assigns it to the other experiment
 success/27.01.24/ANG/THIRD/C/C-39,duplicate_copy,byte-identical to another experiment; video test assigns it to the other experiment
 success/10.02.2024/ANG/THIRD/HC/HC-41,no_video_match,self-test 0/N points within 3 px of a moving object in its own video
-success/16.11.2024/ANG/FIRST/PLA C/C-5,no_video_match,self-test 0.074 of points within 3 px of a moving object in its own video (null max 0.157)
-success/30.11.2024/ANG/SECOND/PLA CUBE/CUBE-16,no_video_match,self-test 0.035 of points within 3 px of a moving object in its own video (null max 0.157)

@@ -23,14 +23,15 @@ def w_of(tr):
 @unittest.skipUnless(os.path.exists(MAK) and os.path.exists(ANG), 'sample tracks missing')
 class TestFixedScale(unittest.TestCase):
 
-    def _truncated(self, frac):
+    def _truncated(self, frac, late_start=False):
         d = pd.read_csv(MAK)
         # same folder layout so that (date, view) can be parsed from the path
         root = tempfile.mkdtemp()
         out = os.path.join(root, 'success', '06.11.2024', 'MAK', 'FIRST', 'ABS C', 'C-8')
         os.makedirs(out)
         p = os.path.join(out, 'auto_tracking_results.csv')
-        d.iloc[: int(len(d) * frac)].to_csv(p, index=False)
+        n = int(len(d) * frac)
+        (d.iloc[len(d) - n:] if late_start else d.iloc[:n]).to_csv(p, index=False)
         return p
 
     def test_full_track_modes_agree(self):
@@ -45,6 +46,14 @@ class TestFixedScale(unittest.TestCase):
         new = w_of(reconstruct_trajectory_3d(cut, ANG, mode='fixed'))
         self.assertGreater(abs(old - full) / full, 0.15)     # the bug: per-track scale inflates w
         self.assertLess(abs(new - full) / full, 0.05)        # the fix
+
+    def test_late_start_not_inflated(self):
+        full = w_of(reconstruct_trajectory_3d(MAK, ANG, mode='fixed'))
+        cut = self._truncated(0.6, late_start=True)
+        old = w_of(reconstruct_trajectory_3d(cut, ANG, mode='per_track'))
+        new = w_of(reconstruct_trajectory_3d(cut, ANG, mode='fixed'))
+        self.assertGreater(abs(old - full) / full, 0.15)
+        self.assertLess(abs(new - full) / full, 0.05)
 
 
 if __name__ == '__main__':
