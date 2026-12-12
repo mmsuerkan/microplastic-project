@@ -1,0 +1,6 @@
+affected particles: 30 (01.11.23: 2, 11.01.2025: 28); runs: 01.11.23 11, 11.01.2025 110
+v30 target (all runs)          n=240 | CV R2 0.909 ± 0.030 | pooled 0.904 | LOBO R2 0.691 MAPE 23% | resin w 13.32 pooled-R2 0.908 | affected MAPE 13.0%
+11.01.2025 ANG only            n=240 | CV R2 0.925 ± 0.021 | pooled 0.923 | LOBO R2 0.716 MAPE 23% | resin w 13.98 pooled-R2 0.939 | affected MAPE 5.8%
++ 01.11.23 ANG only            n=240 | CV R2 0.925 ± 0.021 | pooled 0.924 | LOBO R2 0.717 MAPE 23% | resin w 13.98 pooled-R2 0.939 | affected MAPE 5.4%
++ 01.11.23 MAK only            n=240 | CV R2 0.922 ± 0.022 | pooled 0.921 | LOBO R2 0.703 MAPE 24% | resin w 13.98 pooled-R2 0.939 | affected MAPE 7.6%
++ 01.11.23 particles removed   n=238 | CV R2 0.916 ± 0.029 | pooled 0.919 | LOBO R2 0.725 MAPE 22% | resin w 13.98 pooled-R2 0.928 | affected MAPE 6.8%
