@@ -1,0 +1,56 @@
+{
+ "model_info": {
+  "name": "Balanced Ensemble (RF+NN), CORRECTED target",
+  "target": "w_corr = 28.5cm/video_duration, particle-averaged (physics-validated)",
+  "cv_r2": 0.8594132994823014,
+  "cv_r2_std": 0.03309331476480913,
+  "train_r2": 0.9159841766820486,
+  "overfitting_gap": 0.05657087719974718,
+  "rmse_cms": 1.5126538362352575,
+  "mae_cms": 1.1250679282822378,
+  "n_samples": 240,
+  "n_features": 9,
+  "date": "2026-08-17"
+ },
+ "feature_columns": [
+  "a",
+  "b",
+  "c",
+  "density",
+  "shape_enc",
+  "volume",
+  "surface_area",
+  "aspect_ratio",
+  "vol_surf_ratio"
+ ],
+ "rf_params": {
+  "n_estimators": 100,
+  "max_depth": 10,
+  "min_samples_leaf": 4,
+  "random_state": 42
+ },
+ "nn_params": {
+  "hidden_layer_sizes": [
+   128
+  ],
+  "alpha": 0.01,
+  "random_state": 42,
+  "max_iter": 2000,
+  "early_stopping": true
+ },
+ "ensemble_weights": {
+  "rf_weight": 0.7,
+  "nn_weight": 0.3
+ },
+ "feature_importance_rf": {
+  "b": 0.20987867198976803,
+  "surface_area": 0.1550889062153228,
+  "a": 0.13750589351616083,
+  "vol_surf_ratio": 0.13369385939799874,
+  "volume": 0.11383019713891024,
+  "density": 0.0880759943007047,
+  "aspect_ratio": 0.07684655272511827,
+  "shape_enc": 0.0479622569063203,
+  "c": 0.03711766780969605
+ }
+}
