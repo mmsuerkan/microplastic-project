@@ -1,17 +1,38 @@
 """
 MAK + ANG pair finder for 3D reconstruction.
 
-Finds experiments where the same particle (same code, repeat, date)
+Finds experiments where the same particle (same category, code, repeat, date)
 was recorded from both MAK and ANG views successfully.
+
+2026-12: the key now includes the category. RESIN 6 mm and 9 mm particles share
+codes (C-5, D-6, ...) and were filmed on the same day, so the old key
+(code, repeat, date) overwrote one with the other and paired a 6-mm MAK track
+with a 9-mm ANG track. Tracking files listed in
+verification/trajectory_qc/excluded_tracks.csv (copies of another experiment's
+CSV, or no match with their own video) are skipped.
 """
 import sys
 import json
+import os
+import csv
 from collections import defaultdict
 
 sys.stdout.reconfigure(encoding='utf-8')
 
 
-def find_paired_experiments(json_path):
+_EXCLUDED_CSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             'verification', 'trajectory_qc', 'excluded_tracks.csv')
+
+
+def load_excluded(path=_EXCLUDED_CSV):
+    """Set of experiment paths ('success/<date>/<view>/<repeat>/<category>/<code>') to skip."""
+    if not path or not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as f:
+        return {r['path'].replace('\\', '/') for r in csv.DictReader(f)}
+
+
+def find_paired_experiments(json_path, excluded=None):
     """
     Find experiments where the same particle was recorded from both MAK and ANG views.
 
@@ -19,31 +40,39 @@ def find_paired_experiments(json_path):
     ----------
     json_path : str
         Path to experiments.json file.
+    excluded : set[str] or None
+        Experiment paths to skip. None -> excluded_tracks.csv; pass set() to keep all.
 
     Returns
     -------
     list[dict]
         List of paired experiments. Each dict has keys:
-        code, repeat, date, MAK (experiment dict), ANG (experiment dict).
+        category, code, repeat, date, MAK (experiment dict), ANG (experiment dict).
     """
     with open(json_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
-    # Group successful experiments by (code, repeat, date)
+    if excluded is None:
+        excluded = load_excluded()
+
+    # Group successful experiments by (category, code, repeat, date)
     groups = defaultdict(dict)
     for exp in data['experiments']:
         if exp['status'] != 'success':
             continue
-        key = (exp['code'], exp['repeat'], exp['date'])
+        if exp['path'].replace('\\', '/') in excluded:
+            continue
+        key = (exp['category'], exp['code'], exp['repeat'], exp['date'])
         view = exp['view']
         if view in ('MAK', 'ANG'):
             groups[key][view] = exp
 
     # Find pairs that have both MAK and ANG
     pairs = []
-    for (code, repeat, date), views in groups.items():
+    for (category, code, repeat, date), views in groups.items():
         if 'MAK' in views and 'ANG' in views:
             pairs.append({
+                'category': category,
                 'code': code,
                 'repeat': repeat,
                 'date': date,
@@ -52,7 +81,7 @@ def find_paired_experiments(json_path):
             })
 
     # Sort for deterministic output
-    pairs.sort(key=lambda p: (p['code'], p['repeat'], p['date']))
+    pairs.sort(key=lambda p: (p['code'], p['repeat'], p['date'], p['category']))
     return pairs
 
 

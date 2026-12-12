@@ -1,0 +1,30 @@
+cat,code,rep,date,shape,v,verdict
+BSP,BSP-46,SECOND,10.02.2024,Box Shape Prism,"[('ANG', 'AMBIG')]",AMBIG
+BSP,BSP-46,THIRD,10.02.2024,Box Shape Prism,"[('ANG', 'OWNER')]",OK
+BSP,BSP-47,FIRST,10.02.2024,Box Shape Prism,"[('MAK', 'WRONG'), ('ANG', 'WRONG')]",WRONG
+BSP,BSP-47,THIRD,10.02.2024,Box Shape Prism,"[('ANG', 'OWNER')]",OK
+BSP,BSP-49,FIRST,10.02.2024,Box Shape Prism,"[('ANG', 'WRONG')]",WRONG
+BSP,BSP-50,FIRST,10.02.2024,Box Shape Prism,"[('MAK', 'OWNER'), ('ANG', 'WRONG')]",WRONG
+BSP,BSP-50,SECOND,10.02.2024,Box Shape Prism,"[('ANG', 'WRONG')]",WRONG
+BSP,BSP-50,THIRD,10.02.2024,Box Shape Prism,"[('ANG', 'OWNER')]",OK
+C,C-49,FIRST,10.02.2024,Cylinder,"[('ANG', 'WRONG')]",WRONG
+C,C-49,SECOND,10.02.2024,Cylinder,"[('ANG', 'WRONG')]",WRONG
+HC,HC-41,SECOND,10.02.2024,Half Cylinder,"[('ANG', 'OWNER')]",OK
+HC,HC-42,SECOND,10.02.2024,Half Cylinder,"[('ANG', 'WRONG')]",WRONG
+HC,HC-42,THIRD,10.02.2024,Half Cylinder,"[('ANG', 'WRONG')]",WRONG
+HC,HC-44,SECOND,10.02.2024,Half Cylinder,"[('ANG', 'WRONG')]",WRONG
+HC,HC-44,THIRD,10.02.2024,Half Cylinder,"[('ANG', 'WRONG')]",WRONG
+HC,HC-46,THIRD,10.02.2024,Half Cylinder,"[('ANG', 'OWNER')]",OK
+HC,HC-47,SECOND,10.02.2024,Half Cylinder,"[('ANG', 'OWNER')]",OK
+WSP,WSP-42,SECOND,10.02.2024,Wedge Shape Prism,"[('ANG', 'WRONG')]",WRONG
+WSP,WSP-42,THIRD,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-44,SECOND,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-44,THIRD,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-46,FIRST,10.02.2024,Wedge Shape Prism,"[('ANG', 'AMBIG')]",AMBIG
+WSP,WSP-46,SECOND,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-47,FIRST,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-48,FIRST,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-49,FIRST,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-49,SECOND,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK
+WSP,WSP-49,THIRD,10.02.2024,Wedge Shape Prism,"[('ANG', 'WRONG')]",WRONG
+WSP,WSP-50,FIRST,10.02.2024,Wedge Shape Prism,"[('ANG', 'OWNER')]",OK

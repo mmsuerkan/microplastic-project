@@ -55,6 +55,27 @@ class TestPairFinder(unittest.TestCase):
                 f"Date uyumsuz: MAK={mak['date']}, ANG={ang['date']}"
             )
 
+    def test_mak_ang_same_category(self):
+        """MAK ve ANG ayni kategoriden olmali (RESIN 6 mm ve 9 mm ayni kodlari paylasiyor)."""
+        bad = [(p['code'], p['repeat'], p['date'], p['MAK']['category'], p['ANG']['category'])
+               for p in self.pairs if p['MAK']['category'] != p['ANG']['category']]
+        self.assertEqual(bad, [], f"Kategori karisan pair'ler: {bad}")
+
+    def test_same_code_different_category_both_paired(self):
+        """Ayni (code, repeat, date) iki kategoride varsa ikisi de ayri pair olmali."""
+        keys = [(p['MAK']['category'], p['code'], p['repeat'], p['date']) for p in self.pairs]
+        self.assertEqual(len(keys), len(set(keys)))
+        all_pairs = find_paired_experiments(JSON_PATH, excluded=set())
+        self.assertEqual(len(all_pairs), 356)
+
+    def test_excluded_tracks_skipped(self):
+        """excluded_tracks.csv'deki dosyalar hicbir pair'de olmamali."""
+        from analysis_3d.pair_finder import load_excluded
+        ex = load_excluded()
+        self.assertGreater(len(ex), 0)
+        used = {p[v]['path'] for p in self.pairs for v in ('MAK', 'ANG')}
+        self.assertEqual(used & ex, set())
+
     def test_views_are_correct(self):
         """MAK experiment view='MAK', ANG experiment view='ANG' olmali."""
         for pair in self.pairs:
