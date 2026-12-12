@@ -113,3 +113,13 @@ python compare_runs.py <eski_dizin> <yeni_dizin>            # eski -> yeni
 - `~/microplastic-project-corrected` bu repoyu göstermeli.
 - CAL_MODE verilmezse eski davranış (per_track) çalışır.
 - Repodaki `analysis_3d/results_3d.csv` bilerek v30 hâlinde bırakıldı. Hangi varyantın kullanılacağına yazarlar karar verecek.
+
+## Ek (12.12.2026): 01.11.23'te hangi kamera yanlış?
+Videolardan kare başına düşme mesafesini (sabit ölçek, takibin orta %60'ı) her kamera için ayrı ölçtüm:
+
+| Parçacık | ANG cm/kare | MAK cm/kare | MAK/ANG | ANG, 50 fps'te | MAK, 50 fps'te | Benzer parçacıklar, diğer günler (medyan w) |
+|---|---|---|---|---|---|---|
+| BSP-5 | 0.196 | 0.127 | 0.65 | 9.8 cm/s | 6.4 cm/s | 8.9 cm/s (BSP-18, -16, -25, -28) |
+| WSP-2 | 0.148 | 0.099 | 0.67 | 7.4 cm/s | 4.9 cm/s | 7.4 cm/s (WSP-9, -20, -4) |
+
+ANG, 50 fps varsayımıyla benzer parçacıklarla uyuşuyor. MAK o gün yaklaşık 75 fps ile kaydetmiş, ama videoya 50 fps olarak birleştirilmiş. Bu yüzden 01.11.23 için doğru senaryo "yalnızca ANG": CV R² 0.925, LOBO 0.717. Bu tarihteki 5 3D kaydında MAK'ın zaman ekseni de 1.5 kat uzamış durumda.
